@@ -33,7 +33,7 @@
                     <th>Personel Adı</th>
                     <th>Pozisyon</th>
                     <th>MongoDB ID</th>
-                </tr>
+                    <th>İşlem</th> </tr>
             </thead>
             <tbody>
                 {% for veri in veriler %}
@@ -41,6 +41,13 @@
                     <td>{{ veri.ad }}</td>
                     <td>{{ veri.pozisyon }}</td>
                     <td style="font-size: 0.8em; color: #888;">{{ veri._id }}</td>
+                    <td>
+                        <a href="/sil/{{ veri._id }}" 
+                           onclick="return confirm('Bu kaydı silmek istediğinize emin misiniz?')" 
+                           style="color: #d9534f; text-decoration: none; font-weight: bold;">
+                           [ SİL ]
+                        </a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>

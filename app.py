@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect
 from pymongo import MongoClient
+from bson.objectid import ObjectId
 
 app = Flask(__name__)
 
@@ -7,6 +8,13 @@ app = Flask(__name__)
 client = MongoClient('mongodb://localhost:27017/')
 db = client['MongoOrnekUygulamaDB'] # Uygulama adına özel DB
 collection = db['personel_listesi']
+
+@app.route('/sil/<id>')
+def veri_sil(id):
+    # MongoDB'de veriyi silen kod
+    collection.delete_one({'_id': ObjectId(id)})
+    return redirect('/')
+
 
 @app.route('/')
 def home():
